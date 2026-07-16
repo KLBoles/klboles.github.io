@@ -1,43 +1,38 @@
-# Astro Starter Kit: Minimal
+# kellylboles.com
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Source for Kelly L. Boles's personal/academic website, built with [Astro](https://astro.build). Recreates the site's previous WordPress design (colors, fonts, layout) as a static site.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## Project structure
 
 ```text
 /
 ├── public/
+│   ├── files/         # CV, conference slides/posters (PDFs)
+│   └── images/        # photos, logo, hero graphic, favicon
 ├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+│   ├── components/     # Nav, Footer, PageBanner
+│   ├── layouts/         # BaseLayout (shared head/nav/footer)
+│   ├── pages/           # one file per route (/, /about, /contact, ...)
+│   └── styles/          # global.css (brand colors, fonts, shared styles)
+└── astro.config.mjs
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Commands
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Run from the project root:
 
-Any static assets, like images, can be placed in the `public/` directory.
+| Command             | Action                                      |
+| :------------------- | :------------------------------------------- |
+| `npm install`         | Install dependencies                         |
+| `npm run dev`         | Start local dev server at `localhost:4321`   |
+| `npm run build`       | Build production site to `./dist/`           |
+| `npm run preview`     | Preview the build locally before deploying   |
+| `npx astro check`     | Type-check the project                       |
 
-## 🧞 Commands
+## Deployment
 
-All commands are run from the root of the project, from a terminal:
+Pushes to `main` automatically build and deploy to GitHub Pages via `.github/workflows/deploy.yml`. The site is configured for the `kellylboles.com` custom domain (see `public/CNAME` and `site` in `astro.config.mjs`).
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Adding the CV
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+The nav's CV link points to `/files/Boles_Kelly_CV.pdf`, which isn't checked into this repo yet — drop the PDF into `public/files/` with that exact filename and it'll go live on the next deploy.
