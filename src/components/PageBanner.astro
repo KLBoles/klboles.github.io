@@ -1,0 +1,52 @@
+---
+interface Props {
+	title: string;
+	color?: "teal" | "teal-dark" | "navy" | "pink" | "purple";
+}
+
+const { title, color = "navy" } = Astro.props;
+
+const colorMap: Record<string, string> = {
+	teal: "var(--color-teal)",
+	"teal-dark": "var(--color-teal-dark)",
+	navy: "var(--color-navy)",
+	pink: "var(--color-pink)",
+	purple: "var(--color-purple)",
+};
+
+const bg = colorMap[color];
+---
+
+<div class="banner" style={`background:${bg};`}>
+	<h1>{title}</h1>
+	<svg class="curve" viewBox="0 0 1200 60" preserveAspectRatio="none" style={`fill:${bg};`}>
+		<path d="M0,0 L1200,0 L1200,20 Q600,60 0,20 Z"></path>
+	</svg>
+</div>
+
+<style>
+	.banner {
+		position: relative;
+		padding: 4rem 1.5rem 5rem;
+		text-align: center;
+	}
+
+	.banner h1 {
+		font-family: var(--font-heading);
+		color: var(--color-white);
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		font-weight: 700;
+		font-size: clamp(2rem, 6vw, 3.5rem);
+		margin: 0;
+	}
+
+	.curve {
+		position: absolute;
+		bottom: -1px;
+		left: 0;
+		width: 100%;
+		height: 40px;
+		display: block;
+	}
+</style>

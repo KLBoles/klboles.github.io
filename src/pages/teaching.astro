@@ -1,0 +1,86 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageBanner from "../components/PageBanner.astro";
+
+const courses = [
+	{
+		code: "STEM 691",
+		years: "2024, 2025",
+		title: "Visualizing Data Using R",
+		role: "Instructor of Record",
+		description:
+			"Intended to support graduate students to create static visualizations (e.g., visualizations for inclusion in presentations and publications) and dynamic visualizations (e.g., those that can allow researchers and others to interact with the visualization). Will use educational examples and data sets but is open to students across programs. Course involves the use of the statistical software R.",
+	},
+	{
+		code: "EDUC 424",
+		years: "2020, 2021",
+		title: "Introduction to Research in Curriculum and Teacher Education",
+		role: "Teaching Assistant with Dr. Hilda Borko",
+		description:
+			"Required for first-year curriculum and teacher education doctoral students. How to conceptualize, design, and interpret research. How to read, interpret, and critique research; formulate meaningful research questions; evaluate and conduct a literature review; and conceptualize a study. Readings include studies from different research paradigms. Required literature review in an area students expect to explore for their qualifying paper. Course serves as the first of two courses introducing doctoral students to educational research.",
+	},
+	{
+		code: "EDUC 466",
+		years: "2021",
+		title: "Doctoral Seminar in Curriculum Research",
+		role: "Teaching Assistant with Dr. Rebecca Silverman",
+		description:
+			"Required of all doctoral students in curriculum and teacher education, normally during their second year in the program. Students present their ideas regarding a dissertation or other research project, and prepare a research proposal. Course serves as the second of two courses introducing doctoral students to the processes of educational research.",
+	},
+	{
+		code: "EDUC 400A",
+		years: "2018, 2019, 2020",
+		title: "Introduction to Statistical Methods in Education",
+		role: "Co-Instructor of Record, Teaching Assistant with Dr. Daniel Schwartz",
+		description:
+			"Basic techniques in statistics for educational research with an emphasis on preparation for intermediate and advanced courses. Topics include study design, working with data (central tendency, variance, probability, distributions, correlation and regression, visualizing data), and basics of statistical inference (hypothesis testing, sampling, standard errors, confidence intervals).",
+	},
+	{
+		code: "EDUC 261B",
+		years: "2020",
+		title: "Distance Learning for Secondary Teaching Candidates",
+		role: "Instructor of Record, Course & Syllabus Designer",
+		description:
+			"Remote teaching and learning is not a new idea, however the popularity of these models has surged given the current COVID-19 pandemic. As students, parents, and teachers adapt to the dynamic nature of the current crisis, so too must our models of teaching and learning. This course is designed to begin the conversation around what synchronous and asynchronous remote teaching and learning can look like, and how considerations of equity and access are central to the realization of successful remote learning experiences. Required for all secondary teaching candidates in the Stanford Teacher Education Program.",
+	},
+	{
+		code: "STAT CAMP",
+		years: "2018, 2019",
+		title: "Stanford Graduate School of Education Summer Math Camp",
+		role: "Instructor, Curriculum Designer",
+		description:
+			"Instructor and curriculum designer of one-week statistics math camp for incoming Stanford Graduate School of Education (GSE) doctoral students. Camp is open to all incoming Ph.D. students, regardless of statistics background and offers differentiated work to prepare for the first course of the GSE's quantitative methods sequence.",
+	},
+];
+---
+
+<BaseLayout title="teaching" navColor="purple">
+	<PageBanner title="Teaching" color="purple" />
+	<section class="container-wide page">
+		{
+			courses.map((course) => (
+				<article class="entry">
+					<h6>{course.code}</h6>
+					<p class="years">{course.years}</p>
+					<h4>{course.title}</h4>
+					<h5>{course.role}</h5>
+					<p>{course.description}</p>
+				</article>
+			))
+		}
+	</section>
+</BaseLayout>
+
+<style>
+	.page {
+		padding: 4rem 1.5rem 5rem;
+	}
+
+	.years {
+		margin-top: -0.5rem;
+		margin-bottom: 0.75rem;
+		font-size: 0.9rem;
+		font-weight: 700;
+		color: var(--color-teal-dark);
+	}
+</style>

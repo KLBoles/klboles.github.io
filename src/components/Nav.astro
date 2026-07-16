@@ -1,0 +1,186 @@
+---
+interface Props {
+	color?: "teal" | "teal-dark" | "navy" | "pink" | "purple";
+}
+
+const { color = "teal" } = Astro.props;
+
+const colorMap: Record<string, string> = {
+	teal: "var(--color-teal)",
+	"teal-dark": "var(--color-teal-dark)",
+	navy: "var(--color-navy)",
+	pink: "var(--color-pink)",
+	purple: "var(--color-purple)",
+};
+
+const bg = colorMap[color];
+
+const navLinks = [
+	{ href: "/", label: "Home" },
+	{ href: "/about", label: "About" },
+	{ href: "/talks-presentations", label: "Talks & Presentations" },
+	{ href: "/publications", label: "Publications" },
+	{ href: "/teaching", label: "Teaching" },
+	{ href: "https://opalslab.org/", label: "OPALS Lab", external: true },
+	{ href: "/files/Boles_Kelly_CV.pdf", label: "CV" },
+];
+
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+
+<header class="site-header" style={`background:${bg};`}>
+	<div class="nav-inner bar">
+		<a class="brand" href="/">
+			<img
+				src="/images/kellylboles_site_logo_whitetext_yellowpin.png"
+				width="175"
+				height="50"
+				alt="Kelly L. Boles"
+			/>
+		</a>
+		<button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+			<span></span>
+			<span></span>
+			<span></span>
+		</button>
+		<nav id="site-nav">
+			<ul>
+				{
+					navLinks.map((link) => (
+						<li>
+							<a
+								href={link.href}
+								target={link.external ? "_blank" : undefined}
+								rel={link.external ? "noopener noreferrer" : undefined}
+								aria-current={
+									currentPath === link.href.replace(/\/$/, "") ? "page" : undefined
+								}
+							>
+								{link.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+		<a class="button button-outline contact-btn" href="/contact">Contact Me</a>
+	</div>
+</header>
+
+<style>
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 10;
+	}
+
+	.nav-inner {
+		max-width: 1500px;
+		margin: 0 auto;
+		padding: 0 2rem;
+	}
+
+	.bar {
+		display: flex;
+		align-items: center;
+		gap: 1.5rem;
+		padding-top: 1.1rem;
+		padding-bottom: 1.1rem;
+	}
+
+	.brand {
+		display: block;
+		margin-right: auto;
+	}
+
+	.brand img {
+		height: 52px;
+		width: auto;
+	}
+
+	nav ul {
+		list-style: none;
+		display: flex;
+		gap: 1.5rem;
+		margin: 0;
+		padding: 0;
+	}
+
+	nav a {
+		font-family: var(--font-heading);
+		font-weight: 600;
+		font-size: 1.15rem;
+		color: var(--color-white);
+		text-decoration: none;
+	}
+
+	nav a:hover {
+		color: var(--color-pink);
+	}
+
+	nav a[aria-current="page"] {
+		color: var(--color-navy);
+		font-weight: 700;
+	}
+
+	.contact-btn {
+		white-space: nowrap;
+		padding: 0.6rem 1.25rem;
+		font-family: var(--font-heading);
+		font-size: 1.1rem;
+		font-weight: 600;
+		text-transform: none;
+	}
+
+	.nav-toggle {
+		display: none;
+		flex-direction: column;
+		gap: 5px;
+		background: none;
+		border: none;
+		cursor: pointer;
+		padding: 0.5rem;
+	}
+
+	.nav-toggle span {
+		width: 22px;
+		height: 2px;
+		background: var(--color-white);
+		display: block;
+	}
+
+	@media (max-width: 900px) {
+		.nav-toggle {
+			display: flex;
+		}
+
+		nav {
+			display: none;
+			width: 100%;
+			order: 10;
+		}
+
+		nav.open {
+			display: block;
+		}
+
+		nav ul {
+			flex-direction: column;
+			gap: 1rem;
+			padding: 1rem 0;
+		}
+
+		.bar {
+			flex-wrap: wrap;
+		}
+	}
+</style>
+
+<script>
+	const toggle = document.querySelector(".nav-toggle");
+	const nav = document.getElementById("site-nav");
+	toggle?.addEventListener("click", () => {
+		const isOpen = nav?.classList.toggle("open");
+		toggle.setAttribute("aria-expanded", String(Boolean(isOpen)));
+	});
+</script>

@@ -1,0 +1,102 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageBanner from "../components/PageBanner.astro";
+---
+
+<BaseLayout title="about" navColor="teal-dark">
+	<PageBanner title="About Me" color="teal-dark" />
+	<section class="container-wide page">
+		<img
+			class="headshot"
+			src="/images/KBoles2017Headshot.jpg"
+			width="640"
+			height="960"
+			alt="Headshot of Kelly L. Boles"
+		/>
+		<div class="content">
+			<h2>About me</h2>
+			<p>
+				I am a <strong>learning and data scientist</strong> who seeks to <em
+					>identify, examine, and address geographic variability in learning
+					opportunities</em
+				> – for our teachers, our students, and our communities. My work is motivated
+				by <strong>my own K-12 teaching career</strong> in the secondary mathematics,
+				computer science, and engineering classroom in rural Central Appalachia. I
+				use mixed methods – namely computational social science and qualitative
+				analysis – to investigate <em
+					>variability in the distribution and nature of students' and teachers'
+					STEM learning opportunities across geographic communities</em
+				>. Conceptualizing learning as situated, my research program is guided by
+				the following overarching questions:
+			</p>
+			<ul class="arrow-list">
+				<li>
+					Where and to what extent does space support student and teacher
+					learning? In what ways?
+				</li>
+				<li>Where and to what extent does it limit them? How?</li>
+			</ul>
+			<p>
+				My work particularly attends to geographic differences in teacher
+				learning opportunities. U.S. schools serve some well and others poorly –
+				including teachers. As primary points of student contact, we often rely
+				on teachers to realize excellent student learning outcomes within an
+				under-supported system; however, we rarely acknowledge that the same
+				barriers to student learning also shape teachers' professional learning.
+				My scholarship conceptualizes teachers as lifelong learners, with the
+				goal of working toward robust STEM learning opportunities for both
+				students and teachers.
+			</p>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.page {
+		display: grid;
+		grid-template-columns: 0.8fr 1.2fr;
+		gap: 3rem;
+		align-items: start;
+		padding: 4rem 1.5rem 5rem;
+	}
+
+	.headshot {
+		border-radius: 4px;
+	}
+
+	.arrow-list {
+		list-style: none;
+		padding: 0;
+		margin: 0 0 1rem;
+	}
+
+	.arrow-list li {
+		position: relative;
+		padding: 0.75rem 0 0.75rem 1.75rem;
+		border-bottom: 1px solid #e2e2e2;
+	}
+
+	.arrow-list li::before {
+		content: "\2192";
+		position: absolute;
+		left: 0;
+		color: var(--color-pink);
+		font-weight: 700;
+	}
+
+	@media (max-width: 900px) {
+		.page {
+			grid-template-columns: 1fr;
+			text-align: center;
+		}
+
+		.headshot {
+			max-width: 280px;
+			margin: 0 auto;
+		}
+
+		.arrow-list {
+			text-align: left;
+		}
+	}
+</style>

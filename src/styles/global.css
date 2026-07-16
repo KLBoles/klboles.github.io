@@ -1,0 +1,190 @@
+@import "@fontsource/rubik/400.css";
+@import "@fontsource/rubik/400-italic.css";
+@import "@fontsource/rubik/500.css";
+@import "@fontsource/rubik/700.css";
+@import "@fontsource/rubik/700-italic.css";
+@import "@fontsource/rubik/800.css";
+@import "@fontsource/big-shoulders-text/400.css";
+@import "@fontsource/big-shoulders-text/600.css";
+@import "@fontsource/big-shoulders-text/700.css";
+
+:root {
+	--color-pink: #f22e70;
+	--color-teal: #64c6d3;
+	--color-teal-dark: #00aaa0;
+	--color-yellow: #f1f075;
+	--color-navy: #293462;
+	--color-purple: #974892;
+	--color-gray: #5d5d5d;
+	--color-text: #262626;
+	--color-white: #ffffff;
+	--color-background: #ffffff;
+
+	--font-heading: "Big Shoulders Text", sans-serif;
+	--font-body: "Rubik", sans-serif;
+
+	--content-width: 760px;
+	--wide-width: 1100px;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	background: var(--color-background);
+	color: var(--color-text);
+	font-family: var(--font-body);
+	line-height: 1.7;
+	-webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: var(--font-heading);
+	font-weight: 600;
+	line-height: 1.15;
+	margin: 0 0 0.75rem;
+}
+
+h2 {
+	font-size: clamp(1.75rem, 4vw, 2.25rem);
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	color: var(--color-pink);
+}
+
+h3 {
+	font-size: 1.4rem;
+}
+
+h4 {
+	font-size: 1.6rem;
+	text-transform: none;
+	color: var(--color-text);
+}
+
+h5 {
+	font-family: var(--font-body);
+	font-size: 0.85rem;
+	font-weight: 700;
+	font-style: italic;
+	color: var(--color-pink);
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+}
+
+h6 {
+	font-family: var(--font-body);
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	color: var(--color-teal-dark);
+	text-transform: uppercase;
+	margin-bottom: 0.25rem;
+}
+
+p {
+	margin: 0 0 1rem;
+}
+
+a {
+	color: var(--color-pink);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 2px;
+}
+
+a:hover {
+	text-decoration-thickness: 2px;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+
+.container {
+	max-width: var(--content-width);
+	margin: 0 auto;
+	padding: 0 1.5rem;
+}
+
+.container-wide {
+	max-width: var(--wide-width);
+	margin: 0 auto;
+	padding: 0 1.5rem;
+}
+
+.button {
+	display: inline-block;
+	font-family: var(--font-heading);
+	font-weight: 600;
+	text-transform: lowercase;
+	letter-spacing: 0.02em;
+	padding: 0.75rem 1.75rem;
+	background: var(--color-navy);
+	color: var(--color-white);
+	border: 2px solid var(--color-navy);
+	border-radius: 4px;
+	text-decoration: none;
+	transition: background 0.15s ease, color 0.15s ease;
+}
+
+.button:hover {
+	background: var(--color-white);
+	color: var(--color-navy);
+}
+
+.button-outline {
+	background: transparent;
+	border: 2px solid var(--color-white);
+	color: var(--color-white);
+}
+
+.button-outline:hover {
+	background: var(--color-white);
+	color: var(--color-navy);
+}
+
+.entry {
+	padding: 1.75rem 0;
+	border-bottom: 1px solid #e2e2e2;
+}
+
+.entry:last-child {
+	border-bottom: none;
+}
+
+.entry h6 {
+	margin-bottom: 0.25rem;
+}
+
+.entry h4 {
+	margin-bottom: 0.35rem;
+	text-transform: uppercase;
+}
+
+.entry .links {
+	display: flex;
+	gap: 1rem;
+	margin-top: 0.5rem;
+	flex-wrap: wrap;
+}
+
+.entry .links a {
+	font-size: 0.8rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	color: var(--color-teal-dark);
+}
