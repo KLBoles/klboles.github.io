@@ -1,118 +1,37 @@
 ---
+import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageBanner from "../components/PageBanner.astro";
 
-const talks = [
-	{
-		date: "February 13, 2025",
-		title:
-			"Access to and Success in Secondary Advanced STEM: The State of AP® Programming in Tennessee's Rural Public High Schools",
-		venue:
-			"University of Tennessee Grand Challenges Summit, University of Tennessee System, Murfreesboro, Tennessee",
-	},
-	{
-		date: "November 9, 2024",
-		title:
-			"Spatial Equity Considerations for Calculus and Statistics as Secondary Mathematics Endpoints",
-		venue:
-			"Conference Presentation, Forty-Sixth Annual Meeting of the North American Chapter of the International Group for the Psychology of Mathematics Education, Cleveland, Ohio",
-	},
-	{
-		date: "November 8, 2024",
-		title:
-			"Considering Context in the Availability of Secondary Mathematics Teachers' Professional Learning Opportunities",
-		venue:
-			"Poster Presentation, Forty-Sixth Annual Meeting of the North American Chapter of the International Group for the Psychology of Mathematics Education, Cleveland, Ohio",
-	},
-	{
-		date: "April 22, 2021",
-		title: "(Re)designing online classrooms for active, collaborative learning",
-		venue: "Panel, Stanford University IT, Stanford, CA",
-	},
-	{
-		date: "June 19, 2020",
-		title:
-			"Building capacity via facilitator agency: Tensions in implementing an adaptive model of professional development",
-		venue:
-			"Conference Presentation, International Conference of the Learning Sciences, Nashville, TN",
-	},
-	{
-		date: "June 19, 2020",
-		title:
-			"Mathematical thinking and representational engagement of in-service secondary mathematics teachers in pattern-based algebraic growth tasks",
-		venue:
-			"Poster Presentation, International Conference of the Learning Sciences, Nashville, TN",
-	},
-	{
-		date: "November 17, 2019",
-		title:
-			"Teacher leader learning through participation in and facilitation of professional development addressing problems of practice",
-		venue:
-			"Conference Presentation, Forty-First Annual Meeting of the North American Chapter of the International Group for the Psychology of Mathematics Education, St. Louis, Missouri",
-		link: { href: "/files/2019-PMENA-Slides-PDF.pdf", label: "Slides Available" },
-	},
-	{
-		date: "October 12, 2019",
-		title:
-			"Tangible modeling over distance: Using computer vision to support distal collaborative professional learning",
-		venue: "Poster Presentation, Learning Science Graduate Student Conference, Nashville, TN",
-		link: { href: "/files/2019-LSGSC-Poster-PDF.pdf", label: "Poster Available" },
-	},
-	{
-		date: "October 07, 2019",
-		title: "Manipul8: Tangible modeling over distance",
-		venue: "Conference Workshop, Technology for Equity in Learning Opportunities, Stanford, CA",
-		link: { href: "/files/2019-TELOS-Slides-PDF.pdf", label: "Slides Available" },
-	},
-	{
-		date: "April 08, 2019",
-		title: "Agency, authority, identity, and access to content during mathematical groupwork",
-		venue:
-			"Conference Presentation, American Educational Research Association Annual Meeting, Toronto, Ontario, Canada",
-		link: { href: "/files/2019-AERA-Slides-PDF.pdf", label: "Slides Available" },
-	},
-	{
-		date: "February 08, 2019",
-		title:
-			"Actualizing agency, authority, identity, and access to content in two contrasting cases of mathematical groupwork",
-		venue: "Conference Presentation, Association of Mathematics Teacher Educators, Orlando, FL",
-		link: { href: "/files/2019-AMTE-Slides-PDF.pdf", label: "Slides Available" },
-	},
-	{
-		date: "June 20, 2018",
-		title:
-			"Manipul8: An interactive experience to inspire pattern-based algebraic thinking and representational fluency",
-		venue: "Conference Demonstration, Interaction Design and Children Conference, Trondheim, Norway",
-		link: { href: "/files/2018-IDC-Poster-PDF.pdf", label: "Poster Available" },
-	},
-	{
-		date: "May 18, 2018",
-		title: "Facilitating distal tangible collaboration in an online mathematics professional development environment",
-		venue:
-			"Conference Presentation, So, What Are You Working On? Stanford GSE Graduate Student Conference, Stanford, CA",
-	},
-];
+const talksRaw = await getCollection("talks");
+const talks = talksRaw
+	.map((t) => t.data)
+	.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 ---
 
 <BaseLayout title="talks & presentations" navColor="navy">
 	<PageBanner title="Talks & Presentations" color="navy" />
 	<section class="container-wide page">
-		{
-			talks.map((talk) => (
-				<article class="entry">
-					<h6>{talk.date}</h6>
-					<h4>{talk.title}</h4>
-					<p>{talk.venue}</p>
-					{talk.link && (
-						<div class="links">
-							<a href={talk.link.href} target="_blank" rel="noopener noreferrer">
-								{talk.link.label}
-							</a>
+		<div class="entry-list">
+			{
+				talks.map((talk) => (
+					<article class="entry-card" style="--accent: var(--color-navy);">
+						<div class="entry-aside">
+							<h6>{talk.date}</h6>
 						</div>
-					)}
-				</article>
-			))
-		}
+						<div class="entry-main">
+							<h4>{talk.title}</h4>
+							<p>{talk.venue}</p>
+							{talk.linkHref && (
+								<a class="tag-link" href={talk.linkHref} target="_blank" rel="noopener noreferrer">
+									{talk.linkLabel} &rarr;
+								</a>
+							)}
+						</div>
+					</article>
+				))
+			}
+		</div>
 	</section>
 </BaseLayout>
 

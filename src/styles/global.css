@@ -156,35 +156,119 @@ img {
 	color: var(--color-navy);
 }
 
-.entry {
-	padding: 1.75rem 0;
-	border-bottom: 1px solid #e2e2e2;
-}
-
-.entry:last-child {
-	border-bottom: none;
-}
-
-.entry h6 {
-	margin-bottom: 0.25rem;
-}
-
-.entry h4 {
-	margin-bottom: 0.35rem;
-	text-transform: uppercase;
-}
-
-.entry .links {
+.entry-list {
 	display: flex;
-	gap: 1rem;
-	margin-top: 0.5rem;
-	flex-wrap: wrap;
+	flex-direction: column;
+	gap: 1.15rem;
 }
 
-.entry .links a {
-	font-size: 0.8rem;
-	font-weight: 700;
+.entry-card {
+	--accent: var(--color-pink);
+	display: grid;
+	grid-template-columns: 140px 1fr;
+	gap: 1.5rem;
+	background: var(--color-white);
+	border-radius: 14px;
+	box-shadow: 0 2px 10px rgba(38, 38, 38, 0.07);
+	padding: 1.35rem 1.65rem;
+	transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.entry-card:hover {
+	box-shadow: 0 10px 24px rgba(38, 38, 38, 0.1);
+	transform: translateY(-2px);
+}
+
+.entry-aside {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.4rem;
+}
+
+.entry-main {
+	min-width: 0;
+}
+
+.entry-card h6 {
+	font-size: 0.7rem;
+	font-weight: 500;
+	letter-spacing: 0.02em;
+	color: var(--color-gray);
+	margin-bottom: 0.55rem;
+}
+
+.entry-card h4 {
+	margin-bottom: 0.5rem;
 	text-transform: uppercase;
-	letter-spacing: 0.03em;
-	color: var(--color-teal-dark);
+	font-size: 1.3rem;
+}
+
+.entry-card h5 {
+	color: var(--accent);
+	font-size: 0.78rem;
+}
+
+.entry-card p {
+	font-size: 0.85rem;
+	line-height: 1.55;
+	margin-bottom: 0.75rem;
+}
+
+.entry-card .code-badge {
+	display: inline-block;
+	background: var(--accent);
+	color: var(--color-white);
+	font-family: var(--font-heading);
+	font-weight: 700;
+	font-size: 0.9rem;
+	padding: 0.3rem 0.75rem;
+	border-radius: 0;
+	white-space: nowrap;
+}
+
+.entry-card .years-badge {
+	font-size: 0.72rem;
+	font-weight: 600;
+	color: var(--color-gray);
+}
+
+.entry-card .citation-box {
+	background: #f7f7f9;
+	border-radius: 8px;
+	padding: 0.75rem 1rem;
+	margin-top: 0.75rem;
+	font-size: 0.75rem;
+	color: var(--color-gray);
+}
+
+.entry-card .tag-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	margin-top: 0.9rem;
+	color: var(--accent);
+	font-family: var(--font-heading);
+	font-weight: 600;
+	font-size: 0.9rem;
+	text-transform: lowercase;
+	letter-spacing: 0.02em;
+	text-decoration: none;
+}
+
+.entry-card .tag-link:hover {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+	.entry-card {
+		grid-template-columns: 1fr;
+	}
+
+	.entry-aside {
+		flex-direction: row;
+		align-items: center;
+		flex-wrap: wrap;
+	}
 }
