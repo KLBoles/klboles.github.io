@@ -1,0 +1,45 @@
+#!/bin/bash
+# Launcher for Site Studio. Lives inside the repo, so it finds the project by
+# walking up from its own location rather than relying on a hardcoded path.
+set -euo pipefail
+
+APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"   # -> studio/
+REPO="$(cd "$APP_DIR/.." && pwd)"
+PORT="${STUDIO_PORT:-4477}"
+URL="http://localhost:$PORT"
+
+note() { osascript -e "display notification \"$1\" with title \"Site Studio\"" >/dev/null 2>&1 || true; }
+
+# Already running? Just bring the window back.
+if curl -fsS --max-time 2 "$URL/api/health" >/dev/null 2>&1; then
+	open "$URL"; exit 0
+fi
+
+# Find node: a GUI launch does not inherit the shell's PATH.
+NODE=""
+for candidate in \
+	"$(command -v node 2>/dev/null || true)" \
+	/opt/homebrew/bin/node /usr/local/bin/node /usr/bin/node \
+	"$HOME/.nvm/versions/node"/*/bin/node
+do
+	if [ -n "$candidate" ] && [ -x "$candidate" ]; then NODE="$candidate"; break; fi
+done
+
+if [ -z "$NODE" ]; then
+	osascript -e 'display alert "Site Studio" message "Could not find Node.js. Install it from nodejs.org, then try again."' >/dev/null 2>&1
+	exit 1
+fi
+
+mkdir -p "$REPO/studio/.logs"
+LOG="$REPO/studio/.logs/studio.log"
+"$NODE" "$REPO/studio/server.mjs" >>"$LOG" 2>&1 &
+
+for _ in $(seq 1 40); do
+	if curl -fsS --max-time 1 "$URL/api/health" >/dev/null 2>&1; then
+		open "$URL"; note "Running at $URL"; exit 0
+	fi
+	sleep 0.25
+done
+
+osascript -e "display alert \"Site Studio\" message \"The server did not start. See studio/.logs/studio.log\"" >/dev/null 2>&1
+exit 1

@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="studio-token" content="__STUDIO_TOKEN__">
+<title>Site Studio</title>
+<style>
+	:root {
+		--pink: #f22e70; --teal: #64c6d3; --navy: #293462; --purple: #974892;
+		--yellow: #f1f075; --gray: #5d5d5d; --text: #262626;
+		--line: #e3e3e8; --bg: #f6f6f8; --card: #ffffff;
+		--accent: var(--pink);
+	}
+	* { box-sizing: border-box; }
+	body {
+		margin: 0; background: var(--bg); color: var(--text);
+		font: 15px/1.5 "Rubik", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	}
+	header {
+		background: var(--accent); color: #fff; padding: 1.1rem 1.75rem;
+		display: flex; align-items: baseline; gap: 1rem;
+		position: sticky; top: 0; z-index: 20;
+		transition: background 0.25s ease;
+	}
+	header h1 { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; }
+	header .repo { font-size: 0.78rem; opacity: 0.85; margin-left: auto; font-variant-numeric: tabular-nums; }
+
+	.wrap { max-width: 1240px; margin: 0 auto; padding: 1.75rem; display: grid; grid-template-columns: 1fr 420px; gap: 1.5rem; align-items: start; }
+	@media (max-width: 1040px) { .wrap { grid-template-columns: 1fr; } }
+
+	.card { background: var(--card); border: 1px solid var(--line); padding: 1.25rem 1.4rem; margin-bottom: 1.25rem; }
+	.card h2 {
+		margin: 0 0 1rem; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em;
+		text-transform: uppercase; color: var(--gray);
+	}
+
+	.seg { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+	.seg button {
+		font: inherit; font-weight: 600; padding: 0.5rem 0.95rem; cursor: pointer;
+		background: #fff; border: 1px solid var(--line); color: var(--text);
+	}
+	.seg button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+	.seg button:hover:not([aria-pressed="true"]) { border-color: var(--accent); }
+
+	label { display: block; margin-bottom: 0.9rem; }
+	label .lab { display: block; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--gray); margin-bottom: 0.3rem; }
+	label .req { color: var(--pink); }
+	label .help { display: block; font-size: 0.75rem; color: var(--gray); margin-top: 0.25rem; }
+	input, textarea, select {
+		width: 100%; font: inherit; padding: 0.5rem 0.65rem;
+		border: 1px solid var(--line); background: #fff; color: var(--text); border-radius: 0;
+	}
+	input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
+	textarea { min-height: 5.5rem; resize: vertical; }
+	textarea.tall { min-height: 9rem; }
+	.invalid { border-color: var(--pink); background: #fff5f8; }
+
+	.btn {
+		font: inherit; font-weight: 700; padding: 0.6rem 1.1rem; cursor: pointer;
+		border: 1px solid var(--accent); background: var(--accent); color: #fff;
+	}
+	.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+	.btn.ghost { background: #fff; color: var(--text); border-color: var(--line); }
+	.btn.ghost:hover:not(:disabled) { border-color: var(--accent); }
+	.row { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
+
+	pre.preview {
+		background: var(--navy); color: #e8e8f0; padding: 0.9rem 1rem; overflow-x: auto;
+		font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; margin: 0; white-space: pre;
+	}
+	.filename { font: 12px ui-monospace, Menlo, monospace; color: var(--gray); margin: 0 0 0.6rem; word-break: break-all; }
+
+	.note { padding: 0.65rem 0.8rem; font-size: 0.83rem; margin-bottom: 0.9rem; border-left: 3px solid; }
+	.note.ok { background: #eefaf4; border-color: #16a34a; }
+	.note.warn { background: #fffbe8; border-color: #d4a017; }
+	.note.err { background: #fff1f4; border-color: var(--pink); }
+	.note pre { margin: 0.5rem 0 0; font: 11px/1.5 ui-monospace, Menlo, monospace; white-space: pre-wrap; max-height: 220px; overflow-y: auto; }
+
+	ul.files { list-style: none; margin: 0 0 0.9rem; padding: 0; max-height: 240px; overflow-y: auto; }
+	ul.files li { display: flex; gap: 0.55rem; align-items: baseline; padding: 0.25rem 0; font: 12px ui-monospace, Menlo, monospace; }
+	ul.files .code { color: var(--purple); font-weight: 700; width: 2.2rem; flex: none; }
+	ul.files label { margin: 0; display: flex; gap: 0.5rem; align-items: baseline; cursor: pointer; }
+	ul.files input { width: auto; }
+	.muted { color: var(--gray); font-size: 0.83rem; }
+	.spin { display: inline-block; width: 11px; height: 11px; border: 2px solid rgba(255,255,255,0.4); border-top-color: #fff; border-radius: 50%; animation: s 0.7s linear infinite; vertical-align: -1px; }
+	@keyframes s { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<header>
+	<h1>Site Studio</h1>
+	<span class="muted" id="subtitle" style="color:rgba(255,255,255,.85);font-size:.8rem"></span>
+	<span class="repo" id="repo"></span>
+</header>
+
+<div class="wrap">
+	<div>
+		<div class="card">
+			<h2>1 &middot; Which page</h2>
+			<div class="seg" id="collections"></div>
+		</div>
+
+		<div class="card" id="typeCard">
+			<h2>2 &middot; Type</h2>
+			<div class="seg" id="types"></div>
+		</div>
+
+		<div class="card">
+			<h2>3 &middot; Details</h2>
+			<div id="fields"></div>
+			<label>
+				<span class="lab">Body text</span>
+				<textarea id="body" class="tall"></textarea>
+				<span class="help" id="bodyHelp"></span>
+			</label>
+		</div>
+	</div>
+
+	<div>
+		<div class="card">
+			<h2>Preview</h2>
+			<p class="filename" id="filename">&nbsp;</p>
+			<div id="previewNote"></div>
+			<pre class="preview" id="preview">Fill in the required fields…</pre>
+			<div class="row" style="margin-top:1rem">
+				<button class="btn" id="saveBtn">Save &amp; check</button>
+				<button class="btn ghost" id="resetBtn">Clear form</button>
+			</div>
+			<div id="saveNote" style="margin-top:0.9rem"></div>
+		</div>
+
+		<div class="card">
+			<h2>Git</h2>
+			<div id="gitState"></div>
+			<label style="margin-top:0.5rem">
+				<span class="lab">Commit message</span>
+				<input id="commitMsg" placeholder="Add publication: …">
+			</label>
+			<div class="row">
+				<button class="btn" id="commitBtn">Commit</button>
+				<button class="btn ghost" id="pushBtn">Push</button>
+				<button class="btn ghost" id="pullBtn">Pull</button>
+				<button class="btn ghost" id="fetchBtn">Check for updates</button>
+			</div>
+			<div id="gitNote" style="margin-top:0.9rem"></div>
+		</div>
+	</div>
+</div>
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const TOKEN = document.querySelector('meta[name="studio-token"]').content;
+const api = async (path, body) => {
+	const res = await fetch(path, body
+		? {
+			method: "POST",
+			headers: { "content-type": "application/json", "x-studio-token": TOKEN },
+			body: JSON.stringify(body),
+		}
+		: { headers: { "x-studio-token": TOKEN } });
+	const data = await res.json();
+	if (!res.ok) throw new Error(data.error || "Request failed");
+	return data;
+};
+const note = (el, kind, html) => { el.innerHTML = html ? `<div class="note ${kind}">${html}</div>` : ""; };
+const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+
+let CONFIG, collection, type, values = {}, lastSaved = null;
+
+async function boot() {
+	CONFIG = await api("/api/config");
+	$("repo").textContent = CONFIG.repo.split("/").pop();
+	renderCollections();
+	select(Object.keys(CONFIG.collections)[0]);
+	await refreshGit();
+	// Consult the remote in the background: with two machines, "my repo is
+	// behind" is the normal state, and it should be visible before any work.
+	checkRemote(true);
+}
+
+async function checkRemote(quiet) {
+	const btn = $("fetchBtn");
+	btn.disabled = true;
+	const label = btn.textContent;
+	btn.innerHTML = 'Checking… <span class="spin"></span>';
+	try {
+		renderGit((await api("/api/git/fetch", {})).state);
+	} catch (err) {
+		if (!quiet) note($("gitNote"), "err", esc(err.message));
+	}
+	btn.textContent = label;
+	btn.disabled = false;
+}
+
+function renderCollections() {
+	$("collections").innerHTML = Object.entries(CONFIG.collections)
+		.map(([key, c]) => `<button data-collection="${key}">${esc(c.label)}</button>`).join("");
+	$("collections").onclick = (e) => {
+		const key = e.target.closest("button")?.dataset.collection;
+		if (key) select(key);
+	};
+}
+
+function select(key) {
+	collection = key;
+	const c = CONFIG.collections[key];
+	document.documentElement.style.setProperty("--accent", c.accent);
+	for (const b of $("collections").children) b.setAttribute("aria-pressed", String(b.dataset.collection === key));
+	$("subtitle").textContent = c.dir;
+	$("bodyHelp").textContent = CONFIG.bodyHelp[key] || "";
+
+	const typeKeys = Object.keys(c.types);
+	$("typeCard").style.display = typeKeys.length > 1 ? "" : "none";
+	$("types").innerHTML = typeKeys
+		.map((t) => `<button data-type="${t}">${esc(c.types[t].label)}</button>`).join("");
+	$("types").onclick = (e) => {
+		const t = e.target.closest("button")?.dataset.type;
+		if (t) setType(t);
+	};
+	values = {};
+	$("body").value = "";
+	setType(typeKeys[0]);
+}
+
+function setType(t) {
+	type = t;
+	for (const b of $("types").children) b.setAttribute("aria-pressed", String(b.dataset.type === t));
+	renderFields();
+}
+
+function renderFields() {
+	const fields = CONFIG.collections[collection].types[type].fields;
+
+	// Teaching entries are ordered by hand; suggest the next slot rather than 0.
+	if (collection === "teaching" && values.order === undefined) {
+		const used = CONFIG.entries.teaching.map((f) => Number(f.slice(0, 2))).filter(Number.isFinite);
+		values.order = used.length ? Math.max(...used) + 1 : 1;
+	}
+
+	$("fields").innerHTML = fields.map((f) => {
+		const v = values[f.name] ?? f.default ?? "";
+		const req = f.required ? ' <span class="req">*</span>' : "";
+		const help = f.help ? `<span class="help">${esc(f.help)}</span>` : "";
+		const ph = f.placeholder ? ` placeholder="${esc(f.placeholder)}"` : "";
+		let input;
+		if (f.type === "list") {
+			input = `<textarea data-f="${f.name}"${ph}>${esc(Array.isArray(v) ? v.join("\n") : v)}</textarea>`;
+		} else if (f.type === "textarea") {
+			input = `<textarea data-f="${f.name}"${ph}>${esc(v)}</textarea>`;
+		} else if (f.type === "select") {
+			input = `<select data-f="${f.name}">${f.options.map((o) =>
+				`<option${o === v ? " selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
+		} else {
+			const t = f.type === "number" ? "number" : f.type === "date" ? "date" : "text";
+			input = `<input type="${t}" data-f="${f.name}" value="${esc(v)}"${ph}>`;
+		}
+		return `<label><span class="lab">${esc(f.label)}${req}</span>${input}${help}</label>`;
+	}).join("");
+
+	for (const el of $("fields").querySelectorAll("[data-f]")) {
+		el.addEventListener("input", onInput);
+		el.addEventListener("change", onInput);
+	}
+	refreshPreview();
+}
+
+function onInput(e) {
+	const name = e.target.dataset.f;
+	const field = CONFIG.collections[collection].types[type].fields.find((f) => f.name === name);
+	values[name] = field.type === "list"
+		? e.target.value.split("\n").map((s) => s.trim()).filter(Boolean)
+		: e.target.value;
+	e.target.classList.remove("invalid");
+	refreshPreview();
+}
+
+function missingFields() {
+	return CONFIG.collections[collection].types[type].fields
+		.filter((f) => f.required)
+		.filter((f) => {
+			const v = values[f.name];
+			return v === undefined || (Array.isArray(v) ? v.length === 0 : String(v).trim() === "");
+		});
+}
+
+let previewTimer;
+function refreshPreview() {
+	clearTimeout(previewTimer);
+	previewTimer = setTimeout(async () => {
+		const missing = missingFields();
+		$("saveBtn").disabled = missing.length > 0;
+		if (missing.length) {
+			$("filename").innerHTML = "&nbsp;";
+			note($("previewNote"), "warn", `Still needed: ${missing.map((f) => esc(f.label)).join(", ")}`);
+			$("preview").textContent = "Fill in the required fields…";
+			return;
+		}
+		$("body").dataset.touched = "1";
+		try {
+			const r = await api("/api/preview", { collection, type, values, body: $("body").value });
+			$("filename").textContent = `${CONFIG.collections[collection].dir}/${r.filename}`;
+			$("preview").textContent = r.markdown;
+			note($("previewNote"), "err", r.exists
+				? `A file named <strong>${esc(r.filename)}</strong> already exists. Saving will overwrite it.` : "");
+		} catch (err) {
+			note($("previewNote"), "err", esc(err.message));
+		}
+	}, 150);
+}
+
+$("saveBtn").onclick = async () => {
+	const btn = $("saveBtn");
+	btn.disabled = true;
+	btn.innerHTML = 'Saving… <span class="spin"></span>';
+	note($("saveNote"), "", "");
+	try {
+		const saved = await api("/api/save", { collection, type, values, body: $("body").value });
+		lastSaved = saved.relative;
+		btn.innerHTML = 'Checking build… <span class="spin"></span>';
+		const check = await api("/api/validate", {});
+		if (check.ok) {
+			note($("saveNote"), "ok", `Saved <strong>${esc(saved.relative)}</strong> and the site builds cleanly.`);
+			if (!$("commitMsg").value.trim()) {
+				const label = CONFIG.collections[collection].label.replace(/s$/, "");
+				$("commitMsg").value = `Add ${label.toLowerCase()}: ${values.title}`;
+			}
+		} else {
+			note($("saveNote"), "err",
+				`Saved <strong>${esc(saved.relative)}</strong>, but the build failed — fix it before committing.<pre>${esc(check.output)}</pre>`);
+		}
+		await refreshGit();
+	} catch (err) {
+		note($("saveNote"), "err", esc(err.message));
+	}
+	btn.textContent = "Save & check";
+	btn.disabled = false;
+};
+
+$("resetBtn").onclick = () => { values = {}; $("body").value = ""; renderFields(); note($("saveNote"), "", ""); };
+
+async function refreshGit() {
+	renderGit(await api("/api/git/status"));
+}
+
+function renderGit(s) {
+	const el = $("gitState");
+	if (!s.files.length) {
+		el.innerHTML = `<p class="muted">Nothing to commit on <strong>${esc(s.branch)}</strong>.</p>`;
+	} else {
+		el.innerHTML = `<ul class="files">${s.files.map((f) => `
+			<li><label>
+				<input type="checkbox" value="${esc(f.path)}" ${f.path === lastSaved || !lastSaved ? "checked" : ""}>
+				<span class="code">${esc(f.code)}</span><span>${esc(f.path)}</span>
+			</label></li>`).join("")}</ul>`;
+	}
+	const ahead = s.tracking
+		? (s.ahead ? `<strong>${s.ahead}</strong> commit${s.ahead === 1 ? "" : "s"} waiting to push.` : "Everything pushed.")
+		: "This branch has no upstream yet.";
+	const checked = s.fetchedAt
+		? `Remote checked ${new Date(s.fetchedAt).toLocaleTimeString()}.`
+		: "Remote not checked yet.";
+	el.insertAdjacentHTML("beforeend",
+		`<p class="muted">On <strong>${esc(s.branch)}</strong>. ${ahead} ${checked}</p>`);
+
+	// Being behind is the two-machine failure mode: pushing would be rejected,
+	// so say so plainly and point at Pull instead of letting git error out.
+	if (s.behind && s.ahead) {
+		note($("gitNote"), "warn", `This Mac has <strong>${s.behind}</strong> commit${s.behind === 1 ? "" : "s"} it has not got yet, and <strong>${s.ahead}</strong> of its own. Click <strong>Pull</strong> first — pushing now would be rejected.`);
+	} else if (s.behind) {
+		note($("gitNote"), "warn", `This Mac is <strong>${s.behind}</strong> commit${s.behind === 1 ? "" : "s"} behind your other one. Click <strong>Pull</strong> to catch up before adding anything.`);
+	}
+
+	$("pushBtn").disabled = !s.ahead || Boolean(s.behind);
+	$("pullBtn").disabled = !s.behind;
+	$("commitBtn").disabled = !s.files.length;
+}
+
+$("commitBtn").onclick = async () => {
+	const paths = [...$("gitState").querySelectorAll("input:checked")].map((i) => i.value);
+	$("commitBtn").disabled = true;
+	try {
+		const r = await api("/api/git/commit", { message: $("commitMsg").value, paths });
+		note($("gitNote"), "ok", `Committed <code>${esc(r.committed)}</code>. Nothing is public until you push.`);
+		$("commitMsg").value = "";
+		lastSaved = null;
+	} catch (err) {
+		note($("gitNote"), "err", esc(err.message));
+	}
+	await refreshGit();
+};
+
+$("fetchBtn").onclick = () => checkRemote(false);
+
+$("pullBtn").onclick = async () => {
+	const btn = $("pullBtn");
+	btn.disabled = true;
+	btn.innerHTML = 'Pulling… <span class="spin"></span>';
+	try {
+		const r = await api("/api/git/pull", {});
+		note($("gitNote"), "ok", `Up to date with your other Mac.<pre>${esc(r.output)}</pre>`);
+		renderGit(r.state);
+		// Entries may have arrived, so filename-clash checks need the new list.
+		CONFIG = await api("/api/config");
+		refreshPreview();
+	} catch (err) {
+		note($("gitNote"), "err",
+			`Pull failed — this usually means the same file was edited on both Macs.<pre>${esc(err.message)}</pre>`);
+	}
+	btn.textContent = "Pull";
+	await refreshGit();
+};
+
+$("pushBtn").onclick = async () => {
+	const btn = $("pushBtn");
+	btn.disabled = true;
+	btn.innerHTML = 'Pushing… <span class="spin"></span>';
+	try {
+		await api("/api/git/push", {});
+		note($("gitNote"), "ok", "Pushed. GitHub Pages will rebuild — the site updates in about a minute.");
+	} catch (err) {
+		const behind = /non-fast-forward|fetch first|rejected/i.test(err.message);
+		note($("gitNote"), "err", behind
+			? `GitHub rejected the push because your other Mac pushed first. Click <strong>Pull</strong>, then push again.<pre>${esc(err.message)}</pre>`
+			: esc(err.message));
+	}
+	btn.textContent = "Push";
+	await refreshGit();
+};
+
+boot().catch((err) => {
+	document.body.insertAdjacentHTML("afterbegin", `<div class="note err" style="margin:1rem">${esc(err.message)}</div>`);
+});
+</script>
+</body>
+</html>
