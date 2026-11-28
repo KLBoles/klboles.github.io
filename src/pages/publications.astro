@@ -2,7 +2,14 @@
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageBanner from "../components/PageBanner.astro";
-import { formatCitation, formatVenueLabel, formatTypeLabel, compareApa } from "../lib/citations";
+import {
+	formatCitation,
+	formatVenueLabel,
+	formatTypeLabel,
+	formatLinkLabel,
+	formatLinkHref,
+	compareApa,
+} from "../lib/citations";
 
 const pubsRaw = await getCollection("publications");
 // Newest year first (CV convention); within a year, APA reference-list order.
@@ -51,21 +58,24 @@ groups.sort((a, b) => typeDisplayOrder.indexOf(a.type) - typeDisplayOrder.indexO
 							<span class="type-badge">{group.label}</span>
 						</div>
 						<div class="pub-group-entries">
-							{group.entries.map(({ data: pub, Content }) => (
-								<article class="entry-card pub-card" style="--accent: var(--color-pink);">
-									<h6>{formatVenueLabel(pub)}</h6>
-									<h4>{pub.title}</h4>
-									<Content />
-									<p class="citation-box">
-										<strong>Recommended citation:</strong> {formatCitation(pub)}
-									</p>
-									{pub.link && (
-										<a class="tag-link" href={pub.link} target="_blank" rel="noopener noreferrer">
-											Paper Available &rarr;
-										</a>
-									)}
-								</article>
-							))}
+							{group.entries.map(({ data: pub, Content }) => {
+								const linkHref = formatLinkHref(pub);
+								return (
+									<article class="entry-card pub-card" style="--accent: var(--color-pink);">
+										<h6>{formatVenueLabel(pub)}</h6>
+										<h4>{pub.title}</h4>
+										<Content />
+										<p class="citation-box">
+											<strong>Recommended citation:</strong> {formatCitation(pub)}
+										</p>
+										{linkHref && (
+											<a class="tag-link" href={linkHref} target="_blank" rel="noopener noreferrer">
+												{formatLinkLabel(pub.type)} &rarr;
+											</a>
+										)}
+									</article>
+								);
+							})}
 						</div>
 					</div>
 				))

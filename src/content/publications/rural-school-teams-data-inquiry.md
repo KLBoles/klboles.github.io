@@ -3,7 +3,7 @@ type: conference-proceeding
 authors: ["Boles, K. L.", "Fong, A."]
 year: 2025
 title: "Supporting rural school teams in collaborative, data-informed mathematics inquiry"
-editors: ["R. M. Zbiek", "X. Yao", "A. McCloskey", & F". Arbaug"]
+editors: ["R. M. Zbiek", "X. Yao", "A. McCloskey", "F. Arbaugh"]
 proceedingsTitle: "Changing Mathematics Education by Educating for Change: Proceedings of the 47th Meeting of the North American Chapter of the International Group for the Psychology of Mathematics Education, State College, PA"
 publisher: "Penn State University"
 pages: "351-355"

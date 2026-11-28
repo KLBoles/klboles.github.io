@@ -128,6 +128,33 @@ export function compareApa(a: Publication, b: Publication): number {
 	return a.title.localeCompare(b.title);
 }
 
+/**
+ * Destination for a card's link button: an explicit `link` wins, otherwise fall
+ * back to the DOI (resolved through doi.org) and then a bare `url`. Returns
+ * undefined when an entry has no reachable destination at all.
+ */
+export function formatLinkHref(pub: Publication): string | undefined {
+	if (pub.link) return pub.link;
+	if (pub.doi) return `https://doi.org/${pub.doi}`;
+	return pub.url;
+}
+
+/** Call-to-action text for a card's link button, which is not a paper for every type. */
+export function formatLinkLabel(type: Publication["type"]): string {
+	switch (type) {
+		case "software":
+			return "View Project";
+		case "book":
+			return "Book Available";
+		case "book-chapter":
+			return "Chapter Available";
+		case "journal-article":
+		case "conference-proceeding":
+		case "preprint":
+			return "Paper Available";
+	}
+}
+
 /** Human-readable label for the type badge on each card. */
 export function formatTypeLabel(type: Publication["type"]): string {
 	switch (type) {
@@ -142,6 +169,6 @@ export function formatTypeLabel(type: Publication["type"]): string {
 		case "book":
 			return "Books";
 		case "software":
-			return "Tools/Software";
+			return "Software & Tools";
 	}
 }
