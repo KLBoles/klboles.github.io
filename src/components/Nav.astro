@@ -13,7 +13,19 @@ const colorMap: Record<string, string> = {
 	purple: "var(--color-purple)",
 };
 
+// The current-page link sits directly on the header fill, so a single hardcoded
+// color cannot work across every background: navy reads well on the light fills,
+// yellow on the dark ones.
+const activeColorMap: Record<string, string> = {
+	teal: "var(--color-navy)",
+	"teal-dark": "var(--color-navy)",
+	navy: "var(--color-yellow)",
+	pink: "var(--color-navy)",
+	purple: "var(--color-yellow)",
+};
+
 const bg = colorMap[color];
+const activeColor = activeColorMap[color];
 
 const navLinks = [
 	{ href: "/", label: "Home" },
@@ -28,7 +40,7 @@ const navLinks = [
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 
-<header class="site-header" style={`background:${bg};`}>
+<header class="site-header" style={`background:${bg}; --nav-active:${activeColor};`}>
 	<div class="nav-inner bar">
 		<a class="brand" href="/">
 			<img
@@ -114,12 +126,20 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 		text-decoration: none;
 	}
 
+	/*
+	 * Hover is an underline rather than a color swap: on the teal headers the
+	 * only palette color with enough contrast is navy, which already marks the
+	 * current page. An underline inherits the link color, so it stays visible on
+	 * every header fill and never collides with the active state.
+	 */
 	nav a:hover {
-		color: var(--color-pink);
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.25em;
 	}
 
 	nav a[aria-current="page"] {
-		color: var(--color-navy);
+		color: var(--nav-active);
 		font-weight: 700;
 	}
 
