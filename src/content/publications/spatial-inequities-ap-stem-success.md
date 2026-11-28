@@ -1,5 +1,4 @@
 ---
-order: 2
 type: preprint
 authors: ["Boles, K. L.", "Domingue, B. W."]
 year: 2023

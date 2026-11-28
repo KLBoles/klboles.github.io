@@ -1,5 +1,4 @@
 ---
-order: 9
 type: conference-proceeding
 authors: ["Boles, K.L.", "Macedo, L.", "Proctor, C.", "Blikstein, P."]
 year: 2018

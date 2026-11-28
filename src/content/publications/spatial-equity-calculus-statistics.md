@@ -1,5 +1,4 @@
 ---
-order: 1
 type: conference-proceeding
 authors: ["Boles, K. L."]
 year: 2024

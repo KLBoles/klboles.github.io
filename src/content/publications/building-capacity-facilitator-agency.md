@@ -1,5 +1,4 @@
 ---
-order: 7
 type: conference-proceeding
 authors: ["Boles, K.L.", "Jarry-Shore, M.", "Villa, A. M., III", "Malamut, J.", "Borko, H."]
 year: 2020

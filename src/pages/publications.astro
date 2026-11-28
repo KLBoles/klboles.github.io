@@ -2,10 +2,13 @@
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageBanner from "../components/PageBanner.astro";
-import { formatCitation, formatVenueLabel, formatTypeLabel } from "../lib/citations";
+import { formatCitation, formatVenueLabel, formatTypeLabel, compareApa } from "../lib/citations";
 
 const pubsRaw = await getCollection("publications");
-const pubsSorted = pubsRaw.sort((a, b) => a.data.order - b.data.order);
+// Newest year first (CV convention); within a year, APA reference-list order.
+const pubsSorted = pubsRaw.sort(
+	(a, b) => b.data.year - a.data.year || compareApa(a.data, b.data),
+);
 const pubsWithContent = await Promise.all(
 	pubsSorted.map(async (pub) => {
 		const { Content } = await render(pub);
@@ -14,7 +17,7 @@ const pubsWithContent = await Promise.all(
 );
 
 // Group entries by publication type. Groups are displayed in a fixed order
-// (not by first appearance), with entries inside each group kept in `order`.
+// (not by first appearance), with entries inside each group kept in sorted order.
 const typeDisplayOrder = [
 	"journal-article",
 	"preprint",

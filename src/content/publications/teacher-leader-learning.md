@@ -1,5 +1,4 @@
 ---
-order: 8
 type: conference-proceeding
 authors: ["Villa, A. M., III", "Boles, K. L.", "Borko, H."]
 year: 2019

@@ -1,5 +1,4 @@
 ---
-order: 5
 type: conference-proceeding
 authors: ["Anderson, R. K.", "Boles, K. L."]
 year: 2020

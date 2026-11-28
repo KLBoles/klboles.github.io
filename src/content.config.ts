@@ -14,7 +14,6 @@ const talks = defineCollection({
 });
 
 const publicationBase = {
-	order: z.number(),
 	authors: z.array(z.string()).min(1),
 	year: z.number(),
 	title: z.string(),

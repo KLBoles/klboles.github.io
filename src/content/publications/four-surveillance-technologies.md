@@ -1,5 +1,4 @@
 ---
-order: 3
 type: book-chapter
 authors: ["Pea, R.", "Biernacki, P.", "Bigman, M.", "Boles, K.", "Coelho, R.", "Docherty, V.", "Garcia, J.", "Lin, V.", "Nguyen, J.", "Pimentel, D.", "Pozos, R.", "Reynante, B.", "Roy, E.", "Southerton, E.", "Suzara, M.", "Vishwanath, A."]
 year: 2023

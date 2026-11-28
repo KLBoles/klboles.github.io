@@ -98,6 +98,36 @@ export function formatVenueLabel(pub: Publication): string {
 	}
 }
 
+/** Casefolds a name fragment to letters only, so "K. L." and "K.L." compare equal. */
+function nameKey(fragment: string): string {
+	return fragment.toLowerCase().replace(/[^a-z]/g, "");
+}
+
+/** Splits "Villa, A. M., III" into its surname and everything following it. */
+function nameParts(name: string): [string, string] {
+	const comma = name.indexOf(",");
+	if (comma === -1) return [nameKey(name), ""];
+	return [nameKey(name.slice(0, comma)), nameKey(name.slice(comma + 1))];
+}
+
+/**
+ * APA 7 reference-list ordering for two works published the same year: compare
+ * author lists name by name, surname before initials. A one-author work sorts
+ * ahead of a longer list by the same author ("nothing precedes something"), and
+ * works with identical author lists fall back to title.
+ */
+export function compareApa(a: Publication, b: Publication): number {
+	const shared = Math.min(a.authors.length, b.authors.length);
+	for (let i = 0; i < shared; i++) {
+		const [aSurname, aInitials] = nameParts(a.authors[i]);
+		const [bSurname, bInitials] = nameParts(b.authors[i]);
+		if (aSurname !== bSurname) return aSurname < bSurname ? -1 : 1;
+		if (aInitials !== bInitials) return aInitials < bInitials ? -1 : 1;
+	}
+	if (a.authors.length !== b.authors.length) return a.authors.length - b.authors.length;
+	return a.title.localeCompare(b.title);
+}
+
 /** Human-readable label for the type badge on each card. */
 export function formatTypeLabel(type: Publication["type"]): string {
 	switch (type) {

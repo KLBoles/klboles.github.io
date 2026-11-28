@@ -1,5 +1,4 @@
 ---
-order: 4
 type: journal-article
 authors: ["Borko, H.", "Carlson, J.", "Deutscher, R.", "Boles, K. L.", "Delaney, V.", "Fong, A.", "Jarry-Shore, M.", "Malamut, J.", "Million, S.", "Mozenter, S.", "Villa, A. M., III"]
 year: 2021
